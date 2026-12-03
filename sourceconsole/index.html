@@ -10,14 +10,14 @@
 <meta property="og:title" content="SourceConsole: debug the real page, on the real phone">
 <meta property="og:description" content="HTML, CSS, JS, console, network and stats in one glass sheet. For iPhone and iPad.">
 <meta property="og:type" content="website">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar-wrap"><div class="bar">
-  <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>SourceConsole</a>
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>SourceConsole</a>
   <nav id="nav" class="nav" aria-label="Main">
     <a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
@@ -30,26 +30,16 @@
   <p class="chip-tag"><i class="dot green"></i>Web console &amp; source viewer for iPhone and iPad</p>
   <h1>Debug the real page, on the real phone.</h1>
   <p class="lede">SourceConsole opens any site full screen and keeps its source, console, network and performance in one glass sheet. Swipe between them, pull up to read more.</p>
-  <div class="row">
+  <div class="row" id="cta">
     <a class="btn white" href="https://apps.apple.com/us/app/sourceconsole/id6752244939">Download on the App Store <span class="price">$4.99</span></a>
     <a class="btn glass" href="#contact-updates">Get release updates</a>
   </div>
   <p class="fine">Requires iOS 26 · No sign-in · No ads or trackers</p>
 
   <div class="stage">
-    <div class="phone side left" data-demo data-inert data-detent="medium" data-tab="console" data-explain></div>
-    <div class="phone side right" data-demo data-inert data-detent="large" data-tab="perf"></div>
-    <div class="phone center" data-demo data-hero data-detent="medium" data-tab="css"></div>
-  </div>
-  <div class="tour" role="group" aria-label="Try the demo">
-    <p>The big phone is live. Drag its sheet, swipe its panels, or start here:</p>
-    <div class="row">
-      <button class="chip" data-tour="pick"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 4l14 7-6 2-2 6z"/></svg>Select an element</button>
-      <button class="chip" data-tour="explain"><i class="dot red"></i>Explain the error</button>
-      <button class="chip" data-tour="code"><i class="dot cyan"></i>Read the CSS</button>
-      <button class="chip" data-tour="network"><i class="dot amber"></i>Find the failed request</button>
-      <button class="chip" data-tour="repl"><i class="dot blue"></i>Run JavaScript</button>
-    </div>
+    <div class="phone side left"><img src="img/console-half.webp" width="390" height="844" alt="Console panel with errors and warnings"></div>
+    <div class="phone side right"><img src="img/stats-full.webp" width="390" height="844" alt="Stats panel: page weight, load time and requests"></div>
+    <div class="phone center" data-switch="1"><img src="img/page.webp" width="390" height="844" alt="A web page open in SourceConsole"></div>
   </div>
 </section>
 
@@ -64,9 +54,9 @@
   <p class="eyebrow blue">How it works</p>
   <h2>The page stays full screen. The tools live in one sheet.</h2>
   <div class="steps">
-    <article class="step"><b>1</b><h3>Browse like Safari</h3><p>One floating bar shows page weight, requests and load time. The badge counts errors as they happen.</p><div class="phone crop" data-demo data-inert data-detent="closed" data-tab="html" data-shift="210"></div></article>
-    <article class="step"><b>2</b><h3>Swipe between panels</h3><p>Tap the code button and a half sheet opens. Swipe sideways through HTML, CSS, JS, Console, Network and Stats.</p><div class="phone crop" data-demo data-inert data-play="medium" data-detent="closed" data-tab="html" data-shift="200"></div></article>
-    <article class="step"><b>3</b><h3>Pull up to read</h3><p>Drag the sheet up and the code takes the whole screen. Pretty-print, wrap and copy sit in one small bar.</p><div class="phone crop" data-demo data-inert data-play="large" data-detent="medium" data-tab="css"></div></article>
+    <article class="step"><b>1</b><h3>Browse like Safari</h3><p>One floating bar shows page weight, requests and load time. The badge counts errors as they happen.</p><div class="phone crop"><img src="img/browse.webp" width="390" height="844" alt="Full-screen page with one floating bar" loading="lazy"></div></article>
+    <article class="step"><b>2</b><h3>Swipe between panels</h3><p>Tap the code button and a half sheet opens. Swipe sideways through HTML, CSS, JS, Console, Network and Stats.</p><div class="phone crop" data-switch="0" data-scroll><img src="img/page.webp" width="390" height="844" alt="A web page open in SourceConsole"></div></article>
+    <article class="step"><b>3</b><h3>Pull up to read</h3><p>Drag the sheet up and the code takes the whole screen. Pretty-print, wrap and copy sit in one small bar.</p><div class="phone crop"><img src="img/css-full.webp" width="390" height="844" alt="CSS panel pulled up to full screen" loading="lazy"></div></article>
   </div>
 </section>
 
@@ -76,27 +66,25 @@
       <p class="body">A live JavaScript console with native speed. Tap an error for its stack, or tap Explain for a plain-language reading of what went wrong.</p>
       <ul class="checks"><li>Explanations run on Apple’s on-device model, on supported devices</li><li>Filter by errors, warnings and messages</li><li>Run JavaScript against the page from the prompt</li></ul>
     </div>
-    <div class="phone" data-demo data-detent="large" data-tab="console" data-explain></div>
+    <div class="phone"><img src="img/console-full.webp" width="390" height="844" alt="An error with its stack and an on-device explanation" loading="lazy"></div>
   </article>
   <article class="feature flip">
     <div class="copy"><p class="eyebrow cyan">Source &amp; network</p><h2>Every file and every request, in reach of your thumb.</h2>
       <p class="body">Read the rendered DOM next to the original response, unminify CSS and JavaScript, and follow each request on a timeline. A failed call shows up in red.</p>
-      <div class="chips" role="group" aria-label="Filter the requests on the phone">
-        <button class="chip mono" data-net="all" aria-pressed="true">All</button><button class="chip mono" data-net="doc" aria-pressed="false"><i class="dot pink"></i>HTML</button><button class="chip mono" data-net="css" aria-pressed="false"><i class="dot cyan"></i>CSS</button><button class="chip mono" data-net="js" aria-pressed="false"><i class="dot yellow"></i>JS</button><button class="chip mono" data-net="xhr" aria-pressed="false"><i class="dot sky"></i>Fetch</button><button class="chip mono" data-net="img" aria-pressed="false"><i class="dot amber"></i>Images</button>
-      </div>
+      <div class="chips"><span class="chip mono"><i class="dot pink"></i>HTML</span><span class="chip mono"><i class="dot cyan"></i>CSS</span><span class="chip mono"><i class="dot yellow"></i>JS</span><span class="chip mono"><i class="dot sky"></i>Fetch</span><span class="chip mono"><i class="dot amber"></i>Images</span></div>
     </div>
-    <div class="phone" id="net-phone" data-demo data-detent="large" data-tab="network"></div>
+    <div class="phone"><img src="img/network-full.webp" width="390" height="844" alt="Request timeline with one failed call in red" loading="lazy"></div>
   </article>
   <article class="feature">
     <div class="copy"><p class="eyebrow green">Stats &amp; site checks</p><h2>Keep an eye on the pages you care about.</h2>
       <p class="body">A loading and weight report for every page. Schedule automated checks, keep a history with screenshots and metrics, and see the latest result on your Home Screen.</p>
       <div class="widgets">
-        <div class="widget"><span class="w-top"><span class="mark tiny"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>tidewater.example</span><span><strong id="w-state" class="amber-t">1 issue</strong><small id="w-day">Checked 9:00 AM</small></span><span class="runs" role="img" aria-label="Last 7 runs: 6 passed, 1 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i class="bad"></i></span></div>
+        <div class="widget"><span class="w-top"><span class="mark tiny" aria-hidden="true"></span>tidewater.example</span><span><strong id="w-state" class="amber-t">1 issue</strong><small id="w-day">Checked 9:00 AM</small></span><span class="runs" role="img" aria-label="Last 7 runs: 6 passed, 1 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i class="bad"></i></span></div>
         <div class="widget"><span class="w-top" id="w-label">Load time · 7 days</span><strong id="w-load">1.65 s</strong><span class="bars" id="w-bars"></span></div>
       </div>
       <p class="fine left">Tap a bar to read that day’s check.</p>
     </div>
-    <div class="phone" data-demo data-detent="large" data-tab="perf"></div>
+    <div class="phone"><img src="img/stats-full.webp" width="390" height="844" alt="Page weight and loading stats" loading="lazy"></div>
   </article>
 </section>
 
@@ -156,12 +144,12 @@
 </section>
 
 <section class="wrap final"><div class="final-card">
-  <span class="mark huge"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+  <span class="mark huge" aria-hidden="true"></span>
   <h2>View source. Anywhere.</h2><p class="lede">For developers, QA teams, students and anyone curious about how a page is built.</p>
   <a class="btn white" href="https://apps.apple.com/us/app/sourceconsole/id6752244939">Download on the App Store <span class="price">$4.99</span></a>
   <p class="fine">iPhone and iPad · Requires iOS 26 or later</p>
 </div></section>
 </main>
-<footer class="wrap foot"><span>SourceConsole by Allwomenstalk</span><nav aria-label="Footer"><a href="https://apps.apple.com/us/app/sourceconsole/id6752244939">App Store</a><a href="privacy.html">Privacy policy</a><a href="#contact">Contact</a><a href="#top">Back to top</a></nav></footer>
-<script src="demo.js"></script><script src="app.js"></script>
+<footer class="wrap foot"><span>© 2026 SourceConsole</span><nav aria-label="Footer"><a href="https://apps.apple.com/us/app/sourceconsole/id6752244939">App Store</a><a href="privacy.html">Privacy policy</a><a href="#contact">Contact</a><a href="#top">Back to top</a></nav></footer>
+<script src="app.js?v=6"></script>
 </body></html>
